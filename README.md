@@ -1,6 +1,6 @@
 # Jours de forte chaleur dans 10 grandes villes françaises (2000–2025)
 
-**Auteurs :** NOM1 Prénom1 — NOM2 Prénom2 (Groupe GrXX)
+**Auteurs :** AMANI Amine — BOUKHARTA BADR (Groupe Gr04)
 
 **Prérequis :** compte Onyxia (SSP Cloud) · service **jupyter-pyspark** (Python 3, Spark 3.x, client `mc` et identifiants S3 préconfigurés) · `pip install -r requirements.txt` (DuckDB) · accès Internet sortant vers `archive-api.open-meteo.com`.
 
