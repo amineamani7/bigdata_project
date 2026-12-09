@@ -1,0 +1,2 @@
+duckdb>=1.1
+# pyspark est fourni par l'image Onyxia « jupyter-pyspark » (ne pas réinstaller)
