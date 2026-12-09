@@ -76,7 +76,7 @@ def main() -> None:
 
     # ------------------------------------------------------------------ 1. Lecture du brut
     with step("1_read_raw"):
-        raw = (spark.read.option("multiLine", True).json(RAW + "*.json")
+        raw = (spark.read.option("multiLine", True).option("pathGlobFilter", "*.json").json(RAW)
                .withColumn("source_file", F.input_file_name())
                .withColumn("city", F.regexp_extract("source_file", r"([^/]+)\.json$", 1)))
         log(f"Fichiers bruts lus : {raw.count()}")
