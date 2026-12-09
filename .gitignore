@@ -1,0 +1,13 @@
+# Données générées par le pipeline (brut téléchargé + stockage local data/lake)
+data/
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Fichiers de travail Spark
+spark-warehouse/
+metastore_db/
+derby.log
+# macOS
+.DS_Store
