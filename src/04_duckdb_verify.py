@@ -1,44 +1,27 @@
 """
 Étape 4 — Vérification indépendante avec DuckDB.
 
-Recalcule le dataset final DIRECTEMENT depuis le JSON brut sur S3 (sans réutiliser le code
+Recalcule le dataset final DIRECTEMENT depuis le JSON brut (S3 ou data/lake) (sans réutiliser le code
 ni les sorties intermédiaires de Spark), puis le compare au résultat Spark
 (processed/heat_days_comparison). Écart attendu : 0.
 
 Usage :
     pip install -r requirements.txt
-    export BUCKET=<identifiant>
-    python src/04_duckdb_verify.py 2>&1 | tee evidence/logs/04_duckdb_verify.log
+    python src/04_duckdb_verify.py                         # mode local
+    BUCKET=<identifiant> python src/04_duckdb_verify.py    # mode onyxia
 """
-import os
 import sys
 import time
 from datetime import datetime
 
 import duckdb
 
-from common import (BUCKET, HEAT_THRESHOLD, P1, P2, PROCESSED_PATH, RAW_PATH,
-                    TEMP_MAX, TEMP_MIN, TROPICAL_NIGHT, s3_endpoint)
+from common import (DUCK_OUT, DUCK_RAW, HEAT_THRESHOLD, P1, P2, RUN_ID,
+                    TEMP_MAX, TEMP_MIN, TROPICAL_NIGHT, duckdb_connect)
 
 
 def log(msg: str) -> None:
-    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] [{BUCKET}] {msg}", flush=True)
-
-
-def connect() -> duckdb.DuckDBPyConnection:
-    con = duckdb.connect()
-    con.sql("INSTALL httpfs; LOAD httpfs;")
-    con.execute(f"""
-        CREATE SECRET onyxia (
-            TYPE S3,
-            KEY_ID '{os.environ["AWS_ACCESS_KEY_ID"]}',
-            SECRET '{os.environ["AWS_SECRET_ACCESS_KEY"]}',
-            SESSION_TOKEN '{os.environ.get("AWS_SESSION_TOKEN", "")}',
-            ENDPOINT '{s3_endpoint()}',
-            REGION '{os.environ.get("AWS_DEFAULT_REGION", "us-east-1")}',
-            URL_STYLE 'path'
-        )""")
-    return con
+    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] [{RUN_ID}] {msg}", flush=True)
 
 
 DUCK_QUERY = f"""
@@ -47,7 +30,7 @@ WITH raw AS (
            unnest(daily.time)                                  AS d,
            unnest(daily.temperature_2m_max)                    AS tmax,
            unnest(daily.temperature_2m_min)                    AS tmin
-    FROM read_json('s3://{RAW_PATH}/*.json', filename = true)
+    FROM read_json('{DUCK_RAW}/*.json', filename = true)
 ),
 dedup AS (                      -- une seule ligne par (ville, jour)
     SELECT city, CAST(d AS DATE) AS d, any_value(tmax) AS tmax, any_value(tmin) AS tmin
@@ -76,7 +59,7 @@ FROM by_year GROUP BY city ORDER BY city
 
 
 def main() -> None:
-    con = connect()
+    con = duckdb_connect()
     log(f"DuckDB {duckdb.__version__}")
 
     t = time.perf_counter()
@@ -86,7 +69,7 @@ def main() -> None:
     print(con.sql("SELECT city, round(COLUMNS(* EXCLUDE city), 2) FROM duck"))
 
     con.execute(f"""CREATE TABLE spark AS
-                    SELECT * FROM read_parquet('s3://{PROCESSED_PATH}/heat_days_comparison/*.parquet')""")
+                    SELECT * FROM read_parquet('{DUCK_OUT}/heat_days_comparison/*.parquet')""")
     con.execute("""
         CREATE TABLE diff AS
         SELECT coalesce(d.city, s.city) AS city,

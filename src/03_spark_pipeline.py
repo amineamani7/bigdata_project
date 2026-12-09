@@ -1,17 +1,18 @@
 """
 Étape 3 — Pipeline PySpark : raw JSON (S3) -> contrôles qualité -> données propres -> indicateurs.
 
-Entrée  : s3a://<BUCKET>/bigdata_project/raw/open_meteo/*.json
-Sorties : s3a://<BUCKET>/bigdata_project/processed/
+Entrée  : <racine>/bigdata_project/raw/open_meteo/*.json
+Sorties : <racine>/bigdata_project/processed/
+  (racine = s3a://<BUCKET> en mode onyxia, data/lake en mode local)
             daily_clean/            Parquet, 1 ligne = 1 ville x 1 jour (partitionné par ville)
             quality_report/         CSV, nombre de lignes touchées par chaque problème
             heat_days_by_year/      Parquet + CSV, indicateurs annuels par ville
             heat_days_comparison/   Parquet + CSV, DATASET FINAL (2000-2012 vs 2013-2025)
             _metrics/spark_run/     JSON, temps d'exécution par étape
 
-Usage (terminal d'un service Onyxia « jupyter-pyspark ») :
-    export BUCKET=<identifiant>
-    python src/03_spark_pipeline.py 2>&1 | tee evidence/logs/03_spark_run.log
+Usage :
+    python src/03_spark_pipeline.py                         # mode local
+    BUCKET=<identifiant> python src/03_spark_pipeline.py    # mode onyxia
 """
 import os
 import time
@@ -20,16 +21,16 @@ from datetime import datetime
 from pyspark.sql import SparkSession, Window
 from pyspark.sql import functions as F
 
-from common import (BUCKET, HEAT_THRESHOLD, P1, P2, PROCESSED_PATH, RAW_PATH,
+from common import (HEAT_THRESHOLD, LOCAL, P1, P2, RUN_ID, SPARK_OUT, SPARK_RAW,
                     TEMP_MAX, TEMP_MIN, TROPICAL_NIGHT, VARS, s3_endpoint)
 
-RAW = f"s3a://{RAW_PATH}/"
-OUT = f"s3a://{PROCESSED_PATH}"
+RAW = f"{SPARK_RAW}/"
+OUT = SPARK_OUT
 timings = {}
 
 
 def log(msg: str) -> None:
-    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] [{BUCKET}] {msg}", flush=True)
+    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] [{RUN_ID}] {msg}", flush=True)
 
 
 class step:
@@ -43,11 +44,15 @@ class step:
 
 def build_spark() -> SparkSession:
     b = SparkSession.builder.appName("bigdata_project-heat-days")
-    if os.environ.get("SPARK_MASTER"):
-        b = b.master(os.environ["SPARK_MASTER"])
+    master = os.environ.get("SPARK_MASTER") or ("local[*]" if LOCAL else None)
+    if master:
+        b = b.master(master)
+    b = (b.config("spark.sql.session.timeZone", "Europe/Paris")
+          .config("spark.sql.shuffle.partitions", os.environ.get("SHUFFLE_PARTITIONS", "8")))
+    if LOCAL:
+        return b.getOrCreate()
     b = (b.config("spark.hadoop.fs.s3a.endpoint", f"https://{s3_endpoint()}")
-          .config("spark.hadoop.fs.s3a.path.style.access", "true")
-          .config("spark.sql.session.timeZone", "Europe/Paris"))
+          .config("spark.hadoop.fs.s3a.path.style.access", "true"))
     if os.environ.get("AWS_ACCESS_KEY_ID"):
         b = (b.config("spark.hadoop.fs.s3a.access.key", os.environ["AWS_ACCESS_KEY_ID"])
               .config("spark.hadoop.fs.s3a.secret.key", os.environ["AWS_SECRET_ACCESS_KEY"]))
@@ -188,7 +193,7 @@ def main() -> None:
     timings["total"] = round(time.perf_counter() - t0, 3)
     (spark.createDataFrame([(k, float(v)) for k, v in timings.items()], ["step", "seconds"])
           .withColumn("run_at", F.lit(datetime.now().isoformat(timespec="seconds")))
-          .withColumn("onyxia_user", F.lit(BUCKET))
+          .withColumn("run_id", F.lit(RUN_ID))
           .coalesce(1).write.mode("overwrite").json(f"{OUT}/_metrics/spark_run"))
     log(f"Temps par étape (s) : {timings}")
     log("Pipeline Spark terminé.")

@@ -6,25 +6,25 @@ Le jeu propre (processed/daily_clean) est répliqué N fois (villes suffixées _
 écrit en Parquet local, puis la même agrégation est chronométrée avec les deux moteurs.
 
 Usage :
-    export BUCKET=<identifiant>
-    python src/05_benchmark.py 2>&1 | tee evidence/logs/05_benchmark.log
+    python src/05_benchmark.py                         # mode local
+    BUCKET=<identifiant> python src/05_benchmark.py    # mode onyxia
 Sortie : evidence/logs/05_benchmark.csv
 """
 import csv
 import os
 import shutil
+import tempfile
 import time
 from datetime import datetime
 
-import duckdb
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-from common import BUCKET, HEAT_THRESHOLD, PROCESSED_PATH, s3_endpoint
+from common import DUCK_OUT, HEAT_THRESHOLD, RUN_ID, duckdb_connect
 
 FACTORS = [1, 10, 100]
 REPEATS = 3
-BENCH_DIR = "/tmp/bench"
+BENCH_DIR = os.path.join(tempfile.gettempdir(), "bigdata_bench")
 OUT_CSV = "evidence/logs/05_benchmark.csv"
 
 AGG_SQL = f"""
@@ -34,20 +34,15 @@ FROM t WHERE is_valid GROUP BY city, year
 
 
 def log(msg):
-    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] [{BUCKET}] {msg}", flush=True)
+    print(f"[{datetime.now():%Y-%m-%d %H:%M:%S}] [{RUN_ID}] {msg}", flush=True)
 
 
 def main():
     shutil.rmtree(BENCH_DIR, ignore_errors=True)
     os.makedirs(BENCH_DIR)
-    con = duckdb.connect()
-    con.sql("INSTALL httpfs; LOAD httpfs;")
-    con.execute(f"""CREATE SECRET onyxia (TYPE S3,
-        KEY_ID '{os.environ["AWS_ACCESS_KEY_ID"]}', SECRET '{os.environ["AWS_SECRET_ACCESS_KEY"]}',
-        SESSION_TOKEN '{os.environ.get("AWS_SESSION_TOKEN", "")}', ENDPOINT '{s3_endpoint()}',
-        REGION '{os.environ.get("AWS_DEFAULT_REGION", "us-east-1")}', URL_STYLE 'path')""")
+    con = duckdb_connect()
     con.execute(f"""CREATE TABLE base AS SELECT * FROM read_parquet(
-        's3://{PROCESSED_PATH}/daily_clean/*/*.parquet', hive_partitioning = true)""")
+        '{DUCK_OUT}/daily_clean/*/*.parquet', hive_partitioning = true)""")
     log(f"Lignes de base : {con.execute('SELECT count(*) FROM base').fetchall()[0][0]}")
 
     for n in FACTORS:  # génération des volumes répliqués
