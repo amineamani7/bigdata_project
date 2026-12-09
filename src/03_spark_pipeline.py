@@ -197,6 +197,8 @@ def main() -> None:
           .coalesce(1).write.mode("overwrite").json(f"{OUT}/_metrics/spark_run"))
     log(f"Temps par étape (s) : {timings}")
     log("Pipeline Spark terminé.")
+    if os.environ.get("KEEP_SPARK_UI"):   # pour la capture de l'interface Spark (onglet Jobs)
+        input(f"Spark UI : {spark.sparkContext.uiWebUrl} — appuyer sur Entrée pour terminer… ")
     spark.stop()
 
 
