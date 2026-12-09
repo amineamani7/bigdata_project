@@ -6,6 +6,7 @@
 #         export BUCKET=<identifiant_onyxia> && bash src/run_all.sh   (mode onyxia, stockage S3)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export PYTHONUNBUFFERED=1   # affichage en direct malgré le tee
 export MODE="${MODE:-$([ -n "${BUCKET:-}" ] && echo onyxia || echo local)}"
 PREFIX="${PREFIX:-bigdata_project}"
 PY="${PYTHON:-python3}"
