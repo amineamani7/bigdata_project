@@ -48,7 +48,7 @@ def main():
         REGION '{os.environ.get("AWS_DEFAULT_REGION", "us-east-1")}', URL_STYLE 'path')""")
     con.execute(f"""CREATE TABLE base AS SELECT * FROM read_parquet(
         's3://{PROCESSED_PATH}/daily_clean/*/*.parquet', hive_partitioning = true)""")
-    log(f"Lignes de base : {con.sql('SELECT count(*) FROM base').fetchone()[0]}")
+    log(f"Lignes de base : {con.execute('SELECT count(*) FROM base').fetchall()[0][0]}")
 
     for n in FACTORS:  # génération des volumes répliqués
         con.execute(f"""COPY (SELECT * REPLACE (city || '_' || CAST(i AS VARCHAR) AS city)
@@ -63,7 +63,7 @@ def main():
     for n in FACTORS:
         path = f"{BENCH_DIR}/x{n}.parquet"
         size_mb = os.path.getsize(path) / 1e6
-        nrows = con.sql(f"SELECT count(*) FROM '{path}'").fetchone()[0]
+        nrows = con.execute(f"SELECT count(*) FROM '{path}'").fetchall()[0][0]
         for engine in ("duckdb", "spark"):
             times = []
             for _ in range(REPEATS):

@@ -97,10 +97,10 @@ def main() -> None:
         FROM duck d FULL OUTER JOIN spark s ON d.city = s.city
     """)
     print(con.sql("SELECT * FROM diff ORDER BY city"))
-    n_cities, max_err, n_null = con.sql("""
+    n_cities, max_err, n_null = con.execute("""
         SELECT count(*), max(greatest(e1, e2, e3, e4)),
                count(*) FILTER (WHERE e1 IS NULL OR e2 IS NULL OR e3 IS NULL OR e4 IS NULL)
-        FROM diff""").fetchone()
+        FROM diff""").fetchall()[0]
 
     log(f"Villes comparées : {n_cities} | écart absolu max : {max_err} | lignes non appariées : {n_null}")
     if n_null == 0 and max_err is not None and max_err < 1e-9:
