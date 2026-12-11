@@ -5,7 +5,7 @@
 **Prérequis :** Python ≥ 3.10 · Java 17+ (pour Spark) · `pip install -r requirements.txt pyspark` (DuckDB, PySpark) · accès Internet vers `archive-api.open-meteo.com`. *Mode Onyxia (optionnel)* : service **jupyter-pyspark** (Spark, client `mc` et identifiants S3 préconfigurés).
 
 **Dataset :** Open-Meteo Historical Weather API (réanalyse ERA5 / ECMWF), données journalières 2000-01-01 → 2025-12-31 pour 10 villes (Paris, Marseille, Lyon, Toulouse, Nice, Nantes, Montpellier, Strasbourg, Bordeaux, Lille) ; variables Tmax, Tmin, Tmoyenne, précipitations, vent max.
-URL : <https://open-meteo.com/en/docs/historical-weather-api> · Licence : **CC BY 4.0** (« Weather data by Open-Meteo.com ») · Téléchargé le : **09/12/2026** · Taille brute : **3,52 Mo** (3 519 430 octets) (10 fichiers JSON, voir `data/raw/MANIFEST.csv`).
+URL : <https://open-meteo.com/en/docs/historical-weather-api> · Licence : **CC BY 4.0** (« Weather data by Open-Meteo.com ») · Téléchargé le : **11/12/2026** · Taille brute : **3,52 Mo** (3 519 427 octets) (10 fichiers JSON, voir `data/raw/MANIFEST.csv`).
 
 **Problématique :** Le nombre annuel moyen de jours de forte chaleur (Tmax ≥ 30 °C) et de nuits tropicales (Tmin ≥ 20 °C) a-t-il augmenté entre 2000–2012 et 2013–2025 dans les 10 plus grandes villes françaises ? Si oui, de combien de jours par an, et quelles villes sont les plus touchées ?
 
@@ -19,7 +19,7 @@ URL : <https://open-meteo.com/en/docs/historical-weather-api> · Licence : **CC 
 | **Final** | `<racine>/bigdata_project/processed/heat_days_comparison/` (+ `_csv`) |
 | Annuel | `<racine>/bigdata_project/processed/heat_days_by_year/` (+ `_csv`) |
 
-**Reproduction en local** (macOS / Linux) :
+**Reproduction en local** (Linux, macOS ou GitHub Codespace — l'exécution de référence, dont les journaux sont dans `evidence/logs/`, a été faite dans un Codespace) :
 
 ```bash
 git clone https://github.com/amineamani7/bigdata_project.git && cd bigdata_project
