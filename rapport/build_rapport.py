@@ -314,8 +314,8 @@ nettoyées et le nombre de lignes de chaque partition.</li>
 (exécution locale dans un GitHub Codespace, utilisateur codespace, 11/12/2026). Les journaux complets
 d'une exécution de bout en bout par run_all.sh (11/12/2026, 22:55 UTC, hôte
 codespaces-a65b34) sont dans evidence/logs/ ; les résultats y sont identiques à ceux des captures. 01 environnement (versions) · 02 téléchargement (3,52 Mo) · 03 contenu de
-raw/ · 04 fin de l'exécution Spark · 05 interface Spark (onglet Jobs) · 06 contenu de
-processed/ · 07 vérification DuckDB (« VERIFICATION OK ») · 08 benchmark.</p>
+raw/ · 04 et 05 exécution Spark · 06 contenu de processed/ · 07 vérification DuckDB
+(« VERIFICATION OK ») · 08 contenu final du stockage. Les mesures du benchmark sont dans evidence/logs/05_benchmark.log.</p>
 </body></html>"""
 
 open(OUT, "w").write(html)
