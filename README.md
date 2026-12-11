@@ -9,7 +9,7 @@ URL : <https://open-meteo.com/en/docs/historical-weather-api> · Licence : **CC 
 
 **Problématique :** Le nombre annuel moyen de jours de forte chaleur (Tmax ≥ 30 °C) et de nuits tropicales (Tmin ≥ 20 °C) a-t-il augmenté entre 2000–2012 et 2013–2025 dans les 10 plus grandes villes françaises ? Si oui, de combien de jours par an, et quelles villes sont les plus touchées ?
 
-**Chemins de stockage** — `<racine>` = `data/lake` en mode local (même arborescence qu'un bucket), `s3://<BUCKET>` en mode Onyxia :
+**Chemins de stockage** —  `<racine>` = `data/lake` en mode local (même arborescence qu'un bucket), `s3://<BUCKET>` en mode Onyxia :
 
 | Données | Chemin |
 |---|---|
