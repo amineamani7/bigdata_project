@@ -26,7 +26,7 @@ offsets = [("Paris", 6.0), ("Nice", 5.8), ("Nantes", 4.9), ("Montpellier", 4.5),
            ("Toulouse", 4.1), ("Lyon", 4.0), ("Marseille", 3.2), ("Bordeaux", 3.1), ("Lille", 2.9)]
 
 BLUE, ORANGE = "#257de0", "#f47230"
-TXT, TXT2, GRID = "#191919", "#666666", "#e4e4e4"
+TXT, TXT2, GRID = "#191919", "#191919", "#e4e4e4"
 FONT = "font-family:'Helvetica Neue',Arial,sans-serif"
 
 
@@ -51,9 +51,9 @@ def fig_cities():
     o.append(f'<text x="{W-right}" y="{H-8}" font-size="10" fill="{TXT2}" text-anchor="end" dx="36">j/an</text>')
     # légende
     o.append(f'<rect x="{left}" y="4" width="10" height="10" rx="2" fill="{BLUE}"/>'
-             f'<text x="{left+15}" y="13" font-size="10.5" fill="{TXT}">2000–2012</text>'
+             f'<text x="{left+15}" y="13" font-size="10.5" fill="{TXT}">2000-2012</text>'
              f'<rect x="{left+90}" y="4" width="10" height="10" rx="2" fill="{ORANGE}"/>'
-             f'<text x="{left+105}" y="13" font-size="10.5" fill="{TXT}">2013–2025</text>')
+             f'<text x="{left+105}" y="13" font-size="10.5" fill="{TXT}">2013-2025</text>')
     bh = 9
     for i, (c, h1, h2, *_r) in enumerate(cities):
         y = top + i * rowh
@@ -84,7 +84,7 @@ def fig_years():
     for (a, b, m) in ((2000, 2012, m1), (2013, 2025, m2)):
         o.append(f'<line x1="{sx(a)}" x2="{sx(b)}" y1="{sy(m)}" y2="{sy(m)}" stroke="{TXT2}" stroke-width="1.5" stroke-dasharray="4 3"/>')
         o.append(f'<line x1="{sx(a)+2}" x2="{sx(a)+20}" y1="{sy(388)}" y2="{sy(388)}" stroke="{TXT2}" stroke-width="1.5" stroke-dasharray="4 3"/>'
-                 f'<text x="{sx(a)+25}" y="{sy(388)+3.5}" font-size="9.5" fill="{TXT}">moyenne {a}–{b} : {fr(m,0)} j/an</text>')
+                 f'<text x="{sx(a)+25}" y="{sy(388)+3.5}" font-size="9.5" fill="{TXT}">moyenne {a}-{b} : {fr(m,0)} j/an</text>')
     pts = " ".join(f"{sx(y)},{sy(v)}" for y, v in years)
     o.append(f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="2" stroke-linejoin="round"/>')
     for y, v in years:
@@ -98,7 +98,7 @@ def fig_years():
 # ---------- Figure 1 : schéma du pipeline ----------
 def fig_pipeline():
     boxes = [
-        ("Open-Meteo API", "10 villes · 2000–2025", "01_download.py"),
+        ("Open-Meteo API", "10 villes · 2000-2025", "01_download.py"),
         ("Stockage brut", "raw/ · 10 JSON · 3,52 Mo", "02_upload_s3.sh"),
         ("Spark", "qualité · nettoyage · agrégats", "03_spark_pipeline.py"),
         ("Stockage traité", "processed/ · Parquet + CSV", "Parquet / CSV"),
@@ -118,7 +118,7 @@ def fig_pipeline():
     # DuckDB : vérification indépendante depuis le brut + comparaison au résultat Spark
     dx, dy = 6 + 1 * (bw + gap) + (bw + gap) / 2, y0 + bh + 26
     o.append(f'<rect x="{dx}" y="{dy}" width="{bw+gap+bw/2}" height="44" rx="6" fill="#fff4ee" stroke="{ORANGE}" stroke-width="1.2"/>'
-             f'<text x="{dx+(bw+gap+bw/2)/2}" y="{dy+18}" font-size="11" fill="{TXT}" text-anchor="middle">DuckDB — vérification indépendante</text>'
+             f'<text x="{dx+(bw+gap+bw/2)/2}" y="{dy+18}" font-size="11" fill="{TXT}" text-anchor="middle">DuckDB - vérification indépendante</text>'
              f'<text x="{dx+(bw+gap+bw/2)/2}" y="{dy+33}" font-size="9" fill="{TXT2}" text-anchor="middle">04_duckdb_verify.py · 05_benchmark.py</text>')
     rawx = 6 + 1 * (bw + gap) + bw / 2
     outx = 6 + 3 * (bw + gap) + bw / 2
@@ -140,7 +140,7 @@ rows_bench = "".join(
 rows_off = " · ".join(f"{c} {fr(k,1)} km" for c, k in offsets)
 
 html = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
-<title>Framework Big Data — Gr04 — AMANI Amine — BOUKHARTA Badr</title>
+<title>Framework Big Data - Gr04 - AMANI Amine - BOUKHARTA Badr</title>
 <style>
 @page {{ size: A4; margin: 13mm 14mm 13mm 14mm; }}
 body {{ {FONT}; font-size: 9.4pt; line-height: 1.34; color: {TXT}; margin: 0; }}
@@ -152,8 +152,8 @@ p {{ margin: 3px 0 5px; text-align: justify; }}
 .meta {{ color: {TXT2}; font-size: 9pt; margin-bottom: 6px; }}
 ul {{ margin: 2px 0 5px 16px; padding: 0; }} li {{ margin: 1px 0; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 4px 0 6px; }}
-th, td {{ border-bottom: 1px solid {GRID}; padding: 2.5px 5px; text-align: right; }}
-th {{ color: {TXT2}; font-weight: normal; border-bottom: 1.5px solid #bbb; }}
+th, td {{ border-bottom: 1px solid {TXT}; padding: 2.5px 5px; text-align: right; }}
+th {{ color: {TXT2}; font-weight: normal; border-bottom: 1.5px solid {TXT}; }}
 th:first-child, td:first-child {{ text-align: left; }}
 .q td:nth-child(3), .q th:nth-child(3) {{ text-align: left; padding-left: 18px; }}
 .fig {{ margin: 4px 0 2px; break-inside: avoid; }}
@@ -164,25 +164,25 @@ code {{ font: inherit; }}
 .pb {{ break-before: page; }}
 </style></head><body>
 
-<h1>Jours de forte chaleur dans 10 grandes villes françaises (2000–2025)</h1>
-<div class="meta">Framework Big Data — Groupe Gr04 — AMANI Amine, BOUKHARTA Badr — décembre 2026<br>
+<h1>Jours de forte chaleur dans 10 grandes villes françaises (2000-2025)</h1>
+<div class="meta">Framework Big Data - Groupe Gr04 - AMANI Amine, BOUKHARTA Badr - décembre 2026<br>
 Dépôt Git : https://github.com/amineamani7/bigdata_project</div>
 
 <h2>1. Problématique</h2>
 <p>Le nombre annuel moyen de jours de forte chaleur (Tmax ≥ 30 °C) et de nuits tropicales
-(Tmin ≥ 20 °C) a-t-il augmenté entre 2000–2012 et 2013–2025 dans les 10 plus grandes villes
+(Tmin ≥ 20 °C) a-t-il augmenté entre 2000-2012 et 2013-2025 dans les 10 plus grandes villes
 françaises ? Si oui, de combien de jours par an, et quelles villes sont les plus touchées ? La question est
 vérifiable : chaque chiffre du résultat final est un simple comptage de jours, recalculable indépendamment.</p>
 
 <h2>2. Jeu de données</h2>
 <p>Source : Open-Meteo Historical Weather API (archive-api.open-meteo.com), réanalyse
-ERA5 du Centre européen ECMWF — licence CC BY 4.0. Données publiques, différentes de celles des modules
+ERA5 du Centre européen ECMWF - licence CC BY 4.0. Données publiques, différentes de celles des modules
 du cours. Justification : une question climatique d'actualité, des données ouvertes et gratuites,
 et un volume que l'on peut régler précisément (nombre de villes, de variables et d'années) pour rester entre 1 et 5 Mo.</p>
 <p>Téléchargement : 11/12/2026 par src/01_download.py, qui écrit un fichier par ville
 tel quel, sans aucune modification, et un MANIFEST.csv (URL, taille, empreinte SHA-256, date).
 Taille brute : 3 519 427 octets (3,52 Mo) pour 10 fichiers JSON de 349 à 355 Ko ; le script refuse
-de continuer si le total sort de l'intervalle 1–5 Mo.</p>
+de continuer si le total sort de l'intervalle 1-5 Mo.</p>
 <p>Schéma brut (un JSON par ville, organisé « en colonnes ») : latitude,
 longitude, elevation, timezone, daily_units et
 daily, qui contient 6 tableaux parallèles de 9 497 valeurs : time (date),
@@ -192,7 +192,7 @@ une ligne par couple (ville, jour).</p>
 
 <h2>3. Chaîne de traitement et choix techniques</h2>
 <div class="fig">{fig_pipeline()}</div>
-<div class="cap">Figure 1 — Pipeline. Chaque étape est un script de src/, enchaîné par run_all.sh qui journalise tout dans evidence/logs/.</div>
+<div class="cap">Figure 1 : Pipeline. Chaque étape est un script de src/, enchaîné par run_all.sh qui journalise tout dans evidence/logs/.</div>
 <ul>
 <li>Stockage brut / traité. Arborescence de type « data lake » : raw/ (JSON immuable + manifeste)
 et processed/ (sorties). Le code est prévu pour le S3 (MinIO) d'Onyxia (BUCKET=…) ;
@@ -229,7 +229,7 @@ prend 5,9 s et le pipeline Spark complet 40,7 s (journal 03_spark_run.log).</p>
 <p>L'étape 3 de Spark compte, pour chaque contrôle, le nombre de lignes concernées et l'écrit dans
 processed/quality_report/ :</p>
 <table class="q"><tr><th>Contrôle</th><th>Lignes</th><th>Contrôle</th><th>Lignes</th></tr>
-<tr><td>Date illisible</td><td>0</td><td>Tmax ou Tmin hors [−40 ; 50] °C</td><td>0</td></tr>
+<tr><td>Date illisible</td><td>0</td><td>Tmax ou Tmin hors [-40 ; 50] °C</td><td>0</td></tr>
 <tr><td>Doublon (ville, date)</td><td>0</td><td>Tmin &gt; Tmax</td><td>0</td></tr>
 <tr><td>Tmax / Tmin / Tmoy manquante</td><td>0 / 0 / 0</td><td>Tmoy hors [Tmin ; Tmax]</td><td>0</td></tr>
 <tr><td>Précipitations / vent manquants</td><td>0 / 0</td><td>Précipitations négatives</td><td>0</td></tr>
@@ -239,17 +239,17 @@ processed/quality_report/ :</p>
 et complet, sans les trous d'une station de mesure. Les contrôles restent dans le pipeline, car ils
 protègent contre un changement de l'API. Les problèmes réels rencontrés sont ailleurs :</p>
 <ul>
-<li>Décalage géographique — 94 970 lignes concernées (100 %). L'API ne renvoie pas le point demandé mais
+<li>Décalage géographique - 94 970 lignes concernées (100 %). L'API ne renvoie pas le point demandé mais
 la maille de grille la plus proche. L'écart entre le centre-ville demandé et le point renvoyé va de 2,9 à 6,0 km :
 {rows_off}. Exemple : Paris est demandé en 48,857 N / 2,352 E et renvoyé en 48,893 N / 2,292 E.
 Traitement : les coordonnées et l'altitude réellement renvoyées sont conservées dans les données
 nettoyées et affichées dans le journal, pour que le résultat porte bien sur la maille et non sur la station
 du centre-ville.</li>
-<li>Structure en colonnes — 10 enregistrements bruts. Chaque fichier JSON n'est qu'un seul objet contenant
+<li>Structure en colonnes - 10 enregistrements bruts. Chaque fichier JSON n'est qu'un seul objet contenant
 des tableaux parallèles : sans mise à plat, Spark ne voit que 10 lignes. Traitement : posexplode
 sur les dates, puis lecture de chaque variable à la même position → 94 970 lignes, avec un contrôle que les
 tableaux sont alignés (aucun jour manquant ni doublon).</li>
-<li>Limitation de débit de l'API — 8 requêtes échouées sur 18 envoyées lors de notre exécution. L'API gratuite
+<li>Limitation de débit de l'API - 8 requêtes échouées sur 18 envoyées lors de notre exécution. L'API gratuite
 a répondu « HTTP 429 Too Many Requests » à Lyon (3 fois), Nice (3) et Bordeaux (1), et une connexion a expiré
 pour Montpellier (1). Traitement : nouvel essai automatique avec attente croissante (10, 20, 30, 40 s)
 et pause de 2 s entre les villes ; le téléchargement complet a abouti en 5 min 44 s.</li>
@@ -264,14 +264,14 @@ pas une erreur de ligne, mais un biais connu de la réanalyse, qui fait sous-est
 10 villes, la moyenne passe de 12,8 à 21,0 jours de chaleur par an (+64 %) et de 13,1 à
 18,6 nuits tropicales par an (+41 %). Toutes les villes sont en hausse sur les deux indicateurs.</p>
 <div class="fig">{fig_cities()}</div>
-<div class="cap">Figure 2 — Moyenne annuelle des jours où Tmax ≥ 30 °C, par période ; l'écart est indiqué au bout des barres.</div>
-<table><tr><th>Ville</th><th>Chaleur 2000–12</th><th>Chaleur 2013–25</th><th>Écart</th><th>Nuits 2000–12</th><th>Nuits 2013–25</th><th>Écart</th></tr>{rows_cities}</table>
+<div class="cap">Figure 2 : Moyenne annuelle des jours où Tmax ≥ 30 °C, par période ; l'écart est indiqué au bout des barres.</div>
+<table><tr><th>Ville</th><th>Chaleur 2000-12</th><th>Chaleur 2013-25</th><th>Écart</th><th>Nuits 2000-12</th><th>Nuits 2013-25</th><th>Écart</th></tr>{rows_cities}</table>
 <p>Les plus touchées : Montpellier (+23,2 jours, plus du double), puis Lyon (+11,1) et Toulouse (+10,9).
 Pour les nuits tropicales, ce sont les villes méditerranéennes : Nice (+16,3) et Montpellier (+13,0).
 En valeur relative, les villes du nord doublent presque aussi : Paris passe de 5,9 à 11,9 jours (×2,0),
 Strasbourg de 8,1 à 16,2 (×2,0).</p>
 <div class="fig">{fig_years()}</div>
-<div class="cap">Figure 3 — Total des jours de chaleur des 10 villes, par année. Les records sont 2022 (363), 2003 (331) et 2025 (313).</div>
+<div class="cap">Figure 3 : Total des jours de chaleur des 10 villes, par année. Les records sont 2022 (363), 2003 (331) et 2025 (313).</div>
 
 <h3>Vérification indépendante</h3>
 <p>04_duckdb_verify.py recalcule les 4 indicateurs par période des 10 villes avec DuckDB, à partir
@@ -316,8 +316,6 @@ d'une exécution de bout en bout par run_all.sh (11/12/2026, 22:55 UTC, hôte
 codespaces-a65b34) sont dans evidence/logs/ ; les résultats y sont identiques à ceux des captures. 01 environnement (versions) · 02 téléchargement (3,52 Mo) · 03 contenu de
 raw/ · 04 fin de l'exécution Spark · 05 interface Spark (onglet Jobs) · 06 contenu de
 processed/ · 07 vérification DuckDB (« VERIFICATION OK ») · 08 benchmark.</p>
-<p>Reproduction : git clone https://github.com/amineamani7/bigdata_project.git, puis
-pip install -r requirements.txt pyspark et bash src/run_all.sh (détails dans le README).</p>
 </body></html>"""
 
 open(OUT, "w").write(html)
