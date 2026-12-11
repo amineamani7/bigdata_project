@@ -1,0 +1,79 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: package sun.security.action not in java.base
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/11 23:00:51 WARN Utils: Your hostname, codespaces-a65b34, resolves to a loopback address: 127.0.0.1; using 10.0.2.76 instead (on interface eth0)
+26/12/11 23:00:51 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/11 23:00:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-11 23:00:59] [local:codespace@codespaces-a65b34] Spark 4.3.0 — master=local[*] — appId=local-1797030055766
+[2026-12-11 23:00:59] [local:codespace@codespaces-a65b34] >>> 1_read_raw
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [2026-12-11 23:01:04] [local:codespace@codespaces-a65b34] Fichiers bruts lus : 10
++-----------+---------+----------+---------+
+|city       |latitude |longitude |elevation|
++-----------+---------+----------+---------+
+|bordeaux   |44.815464|-0.5563965|16.0     |
+|lille      |50.65026 |3.0319147 |27.0     |
+|lyon       |45.79965 |4.8341236 |184.0    |
+|marseille  |43.26889 |5.3811655 |6.0      |
+|montpellier|43.620384|3.930723  |54.0     |
+|nantes     |47.205624|-1.6150208|19.0     |
+|nice       |43.690685|7.1945705 |29.0     |
+|paris      |48.89279 |2.2920206 |36.0     |
+|strasbourg |48.6116  |7.740303  |142.0    |
+|toulouse   |43.620384|1.4909638 |153.0    |
++-----------+---------+----------+---------+
+
+[2026-12-11 23:01:06] [local:codespace@codespaces-a65b34] <<< 1_read_raw (7.146 s)
+[2026-12-11 23:01:06] [local:codespace@codespaces-a65b34] >>> 2_flatten
+[Stage 5:>                                                          (0 + 2) / 2][Stage 5:=============================>                             (1 + 1) / 2]                                                                                [2026-12-11 23:01:09] [local:codespace@codespaces-a65b34] Lignes après mise à plat : 94970
+[2026-12-11 23:01:09] [local:codespace@codespaces-a65b34] <<< 2_flatten (2.95 s)
+[2026-12-11 23:01:09] [local:codespace@codespaces-a65b34] >>> 3_quality_checks
+[Stage 11:>                                                         (0 + 2) / 2][Stage 11:=============================>                            (1 + 1) / 2]                                                                                [2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | date_non_parsable            |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | doublon_ville_date           |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | tmax_nul                     |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | tmin_nul                     |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | tmean_nul                    |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | precip_nul                   |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | vent_nul                     |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | temp_hors_bornes             |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | tmin_sup_tmax                |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | tmean_hors_[tmin,tmax]       |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | precip_negative              |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34]   qualité | jours_manquants_calendrier   |       0 lignes |  0.000 %
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34] <<< 3_quality_checks (3.462 s)
+[2026-12-11 23:01:12] [local:codespace@codespaces-a65b34] >>> 4_clean
+[Stage 25:>                                                         (0 + 2) / 2]                                                                                [2026-12-11 23:01:15] [local:codespace@codespaces-a65b34] Lignes conservées : 94970 dont valides pour les indicateurs : 94970
+[Stage 42:>                                                         (0 + 1) / 1]                                                                                [Stage 43:>                                                         (0 + 1) / 1]                                                                                [2026-12-11 23:01:20] [local:codespace@codespaces-a65b34] <<< 4_clean (7.522 s)
+[2026-12-11 23:01:20] [local:codespace@codespaces-a65b34] >>> 5_aggregate
+[2026-12-11 23:01:25] [local:codespace@codespaces-a65b34] DATASET FINAL — moyenne annuelle de jours >= 30 °C et de nuits >= 20 °C :
++-----------+-------------------+-------------------------+-------------------+-------------------------+---------------+---------------------+
+|city       |heat_days_2000_2012|tropical_nights_2000_2012|heat_days_2013_2025|tropical_nights_2013_2025|delta_heat_days|delta_tropical_nights|
++-----------+-------------------+-------------------------+-------------------+-------------------------+---------------+---------------------+
+|montpellier|19.46              |21.08                    |42.62              |34.08                    |23.15          |13.0                 |
+|lyon       |18.0               |6.08                     |29.08              |10.62                    |11.08          |4.54                 |
+|toulouse   |25.38              |11.38                    |36.23              |16.23                    |10.85          |4.85                 |
+|nice       |7.85               |42.54                    |16.77              |58.85                    |8.92           |16.31                |
+|strasbourg |8.08               |2.77                     |16.15              |4.46                     |8.08           |1.69                 |
+|paris      |5.85               |1.69                     |11.85              |2.85                     |6.0            |1.15                 |
+|nantes     |5.23               |1.85                     |10.92              |3.38                     |5.69           |1.54                 |
+|marseille  |11.92              |37.31                    |15.38              |45.85                    |3.46           |8.54                 |
+|lille      |2.69               |0.46                     |5.15               |1.15                     |2.46           |0.69                 |
+|bordeaux   |23.69              |6.15                     |25.85              |8.08                     |2.15           |1.92                 |
++-----------+-------------------+-------------------------+-------------------+-------------------------+---------------+---------------------+
+
+[2026-12-11 23:01:26] [local:codespace@codespaces-a65b34] Top 5 des années les plus chaudes (toutes villes) :
++----+-------------------+
+|year|heat_days_10_villes|
++----+-------------------+
+|2022|363                |
+|2003|331                |
+|2025|313                |
+|2023|263                |
+|2019|259                |
++----+-------------------+
+only showing top 5 rows
+[2026-12-11 23:01:26] [local:codespace@codespaces-a65b34] <<< 5_aggregate (5.948 s)
+[2026-12-11 23:01:26] [local:codespace@codespaces-a65b34] Temps par étape (s) : {'1_read_raw': 7.146, '2_flatten': 2.95, '3_quality_checks': 3.462, '4_clean': 7.522, '5_aggregate': 5.948, 'total': 40.66}
+[2026-12-11 23:01:26] [local:codespace@codespaces-a65b34] Pipeline Spark terminé.

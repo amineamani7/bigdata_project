@@ -1,0 +1,17 @@
+[2026-12-11 23:01:29] [local:codespace@codespaces-a65b34] Lignes de base : 94970
+WARNING: Using incubator modules: jdk.incubator.vector
+WARNING: package sun.security.action not in java.base
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/11 23:01:36 WARN Utils: Your hostname, codespaces-a65b34, resolves to a loopback address: 127.0.0.1; using 10.0.2.76 instead (on interface eth0)
+26/12/11 23:01:36 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/11 23:01:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-12-11 23:01:42] [local:codespace@codespaces-a65b34] x1        94,970 lignes    0.77 Mo | duckdb | meilleur 0.007 s
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 1) / 1]                                                                                [2026-12-11 23:01:50] [local:codespace@codespaces-a65b34] x1        94,970 lignes    0.77 Mo | spark  | meilleur 0.579 s
+[2026-12-11 23:01:50] [local:codespace@codespaces-a65b34] x10      949,700 lignes    1.85 Mo | duckdb | meilleur 0.031 s
+[2026-12-11 23:01:52] [local:codespace@codespaces-a65b34] x10      949,700 lignes    1.85 Mo | spark  | meilleur 0.613 s
+[2026-12-11 23:01:52] [local:codespace@codespaces-a65b34] x100   9,497,000 lignes    8.86 Mo | duckdb | meilleur 0.170 s
+[Stage 25:>                                                         (0 + 2) / 2][Stage 25:=============================>                            (1 + 1) / 2]                                                                                [Stage 29:=============================>                            (1 + 1) / 2]                                                                                [Stage 33:=============================>                            (1 + 1) / 2]                                                                                [2026-12-11 23:01:58] [local:codespace@codespaces-a65b34] x100   9,497,000 lignes    8.86 Mo | spark  | meilleur 1.381 s
+[2026-12-11 23:01:58] [local:codespace@codespaces-a65b34] Résultats écrits dans evidence/logs/05_benchmark.csv

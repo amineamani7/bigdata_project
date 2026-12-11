@@ -1,0 +1,16 @@
+[2026-12-11 23:00:45] Mode local (codespace@codespaces-a65b34) — destination /workspaces/bigdata_project/data/lake/bigdata_project/raw
+
+[2026-12-11 23:00:45] Contenu du préfixe raw :
+-rw-rw-rw- 1 codespace codespace 354639 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/montpellier.json
+-rw-rw-rw- 1 codespace codespace 354997 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/marseille.json
+-rw-rw-rw- 1 codespace codespace 350323 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/lyon.json
+-rw-rw-rw- 1 codespace codespace 351908 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/nice.json
+-rw-rw-rw- 1 codespace codespace 352493 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/toulouse.json
+-rw-rw-rw- 1 codespace codespace 352897 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/bordeaux.json
+-rw-rw-rw- 1 codespace codespace 352538 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/nantes.json
+-rw-rw-rw- 1 codespace codespace 350074 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/lille.json
+-rw-rw-rw- 1 codespace codespace 348866 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/strasbourg.json
+-rw-rw-rw- 1 codespace codespace 350692 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/open_meteo/paris.json
+-rw-rw-rw- 1 codespace codespace 3996 Dec 11 23:00 /workspaces/bigdata_project/data/lake/bigdata_project/raw/MANIFEST.csv
+
+3.4M	/workspaces/bigdata_project/data/lake/bigdata_project/raw
